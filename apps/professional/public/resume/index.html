@@ -1,756 +1,349 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <meta name="theme-color" content="#0D1613" />
-  <title>Resume | Shreeharsha N. L. · Engineering Portfolio</title>
-  <meta name="description" content="Engineering Resume of Shreeharsha N. L. — Information Science & Engineering student at NIE Mysuru. Full-stack developer building practical applications with React, Node.js, Python, and applied AI." />
-  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f1f0eb" />
+  <title>Resume — Shreeharsha N. L.</title>
+  <meta
+    name="description"
+    content="Resume of Shreeharsha N. L. — Information Science & Engineering student at NIE Mysuru. Full-stack developer building web applications with React, Node.js, FastAPI, Python, and applied AI."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Crect width='64' height='64' fill='%23141414'/%3E%3Cpath d='M18 44V20h6.5l15 15.5V20H46v24h-6.5l-15-15.5V44H18z' fill='%23f1f0eb'/%3E%3Crect x='46' y='14' width='6' height='6' fill='%23e8432a'/%3E%3C/svg%3E"
+  />
+
   <script>
-    (function() {
+    (function () {
       try {
-        var urlParams = new URLSearchParams(window.location.search);
-        var queryTheme = urlParams.get('theme');
-        var stored = localStorage.getItem('shreeharsha-theme');
-        var theme = (queryTheme === 'light' || queryTheme === 'dark') ? queryTheme : (stored === 'light' ? 'light' : 'dark');
-        if (theme === 'light') {
-          document.documentElement.classList.remove('dark');
-          document.documentElement.classList.add('light');
-          document.documentElement.dataset.theme = 'light';
-        } else {
-          document.documentElement.classList.add('dark');
-          document.documentElement.classList.remove('light');
-          document.documentElement.dataset.theme = 'dark';
-        }
+        var params = new URLSearchParams(window.location.search);
+        var viewParam = params.get('view');
+        var isCoarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+        var isMobile = window.innerWidth < 810 || isCoarse;
+        var canPdf = navigator.pdfViewerEnabled !== false;
+        var initialView =
+          viewParam === 'doc' || viewParam === 'pdf'
+            ? viewParam
+            : !isMobile && canPdf
+              ? 'pdf'
+              : 'doc';
+        document.documentElement.dataset.view = initialView;
       } catch (e) {
-        document.documentElement.classList.add('dark');
-        document.documentElement.dataset.theme = 'dark';
+        document.documentElement.dataset.view = 'doc';
       }
     })();
   </script>
 
-  <!-- Typography: Inter & JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap"
+    rel="stylesheet"
+  />
 
   <style>
-    :root, [data-theme="dark"], .dark {
-      color-scheme: dark;
-      --cad-bg: #0D1613;
-      --cad-panel: #13211C;
-      --cad-panel-subtle: #0F1A16;
-      --cad-accent: #D9A441;
-      --cad-accent-hover: #E5B552;
-      --cad-text: #E9E4D2;
-      --cad-muted: #93A096;
-      --cad-dim: #5E6C62;
-      --cad-status: #6FCF7F;
-      --cad-border: #1F332B;
-      --cad-border-gold: rgba(217, 164, 65, 0.4);
-      --cad-shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.6);
-      --cad-grid-line: rgba(31, 51, 43, 0.45);
-      --cad-vignette: rgba(13, 22, 19, 0.6);
-      --cad-nav-bg: rgba(13, 22, 19, 0.94);
-      --cad-sheet-bg: #111B17;
-      --cad-sheet-subtle: #16241E;
+    :root {
+      --paper: #f1f0eb;
+      --white: #ffffff;
+      --ink: #141414;
+      --stone: #6f6d67;
+      --line: #e2e0da;
+      --signal: #e8432a;
+      --font: "Instrument Sans", system-ui, -apple-system, sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --gutter: 32px;
+      --max: 1120px;
     }
 
-    [data-theme="light"], .light {
-      color-scheme: light;
-      --cad-bg: #F5F7F4;
-      --cad-panel: #FFFFFF;
-      --cad-panel-subtle: #EDF1EC;
-      --cad-accent: #B8801A;
-      --cad-accent-hover: #9E6C12;
-      --cad-text: #111A16;
-      --cad-muted: #536259;
-      --cad-dim: #84938A;
-      --cad-status: #18863D;
-      --cad-border: #D5DDD7;
-      --cad-border-gold: rgba(184, 128, 26, 0.4);
-      --cad-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.08);
-      --cad-grid-line: rgba(83, 98, 89, 0.15);
-      --cad-vignette: rgba(245, 247, 244, 0.6);
-      --cad-nav-bg: rgba(245, 247, 244, 0.94);
-      --cad-sheet-bg: #FFFFFF;
-      --cad-sheet-subtle: #F0F4F1;
+    @media (max-width: 1199px) {
+      :root {
+        --gutter: 24px;
+      }
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    @media (max-width: 809px) {
+      :root {
+        --gutter: 20px;
+      }
+    }
 
-    html, body {
-      min-height: 100%;
-      background: var(--cad-bg);
-      color: var(--cad-text);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      transition: background-color 0.2s ease, color 0.2s ease;
-      overflow-x: hidden;
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
     }
 
     body {
+      margin: 0;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      position: relative;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 1.55;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      background: transparent;
+      border: 0;
+      padding: 0;
+    }
+
+    h1,
+    h2,
+    h3,
+    p,
+    ul {
+      margin: 0;
+      padding: 0;
+      font-weight: inherit;
+    }
+
+    ul {
+      list-style: none;
     }
 
     ::selection {
-      background: rgba(217, 164, 65, 0.35);
-      color: var(--cad-text);
+      background: var(--signal);
+      color: var(--white);
     }
 
-    /* Scrollbars */
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: var(--cad-bg); }
-    ::-webkit-scrollbar-thumb { background: var(--cad-border); border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: var(--cad-accent); }
-
-    /* CAD Background */
-    .cad-bg {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-      background: var(--cad-bg);
+    :focus-visible {
+      outline: 2px solid var(--signal);
+      outline-offset: 3px;
     }
 
-    .cad-grid {
-      position: absolute;
-      inset: 0;
-      background-size: 32px 32px;
-      background-image: 
-        linear-gradient(to right, var(--cad-grid-line) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--cad-grid-line) 1px, transparent 1px);
-      opacity: 0.8;
-    }
-
-    .cad-vignette {
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse at top, transparent 0%, var(--cad-vignette) 60%, var(--cad-bg) 100%);
-    }
-
-    /* Outer Schematic Frame - desktop only */
-    .outer-cad-frame {
-      display: none;
-      position: fixed;
-      inset: 16px;
-      border: 1px solid var(--cad-border);
-      pointer-events: none;
-      z-index: 40;
-    }
-
-    @media (min-width: 768px) {
-      .outer-cad-frame { display: block; inset: 20px; }
-    }
-    @media (min-width: 1024px) {
-      .outer-cad-frame { inset: 24px; }
-    }
-
-    /* 4 Corner PCB Mounting Holes - desktop only */
-    .mounting-hole {
-      display: none;
-      position: fixed;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: 2px solid var(--cad-border-gold);
-      background: var(--cad-bg);
-      align-items: center;
-      justify-content: center;
-      z-index: 45;
-      pointer-events: none;
-      box-shadow: 0 0 10px rgba(217, 164, 65, 0.12);
-    }
-
-    .mounting-hole::after {
-      content: '';
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      border: 1px solid var(--cad-accent);
-      background: var(--cad-panel-subtle);
-    }
-
-    @media (min-width: 768px) {
-      .mounting-hole { display: flex; }
-      .hole-tl { top: 12px; left: 12px; }
-      .hole-tr { top: 12px; right: 12px; }
-      .hole-bl { bottom: 12px; left: 12px; }
-      .hole-br { bottom: 12px; right: 12px; }
-    }
-
-    @media (min-width: 1024px) {
-      .mounting-hole { width: 38px; height: 38px; }
-      .mounting-hole::after { width: 20px; height: 20px; }
-      .hole-tl { top: 16px; left: 16px; }
-      .hole-tr { top: 16px; right: 16px; }
-      .hole-bl { bottom: 16px; left: 16px; }
-      .hole-br { bottom: 16px; right: 16px; }
-    }
-
-    /* Navigation Header */
+    /* Header */
     .topbar {
-      height: 56px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(241, 240, 235, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      padding-inline: var(--gutter);
+    }
+
+    .topbar-inner {
+      max-width: var(--max);
+      margin-inline: auto;
+      height: 76px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      max-width: 1100px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 0 16px;
-      border-bottom: 1px solid var(--cad-border);
-      background: var(--cad-nav-bg);
-      backdrop-filter: blur(14px);
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      transition: background-color 0.2s ease, border-color 0.2s ease;
+      gap: 20px;
     }
 
-    @media (min-width: 640px) {
-      .topbar { height: 60px; padding: 0 24px; gap: 16px; }
-    }
-
-    .brand-wrap {
-      display: inline-flex;
+    .brand-group {
+      display: flex;
       align-items: center;
-      gap: 8px;
-      text-decoration: none;
-      color: var(--cad-text);
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-      transition: color 0.15s ease;
+      gap: 24px;
       min-width: 0;
     }
 
-    @media (min-width: 640px) {
-      .brand-wrap { font-size: 14px; gap: 10px; }
-    }
-
-    .brand-wrap:hover { color: var(--cad-accent); }
-
-    .brand-name {
+    .t-mark {
+      font-size: 28px;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      font-weight: 700;
+      font-stretch: 75%;
+      line-height: 1;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
-    .back-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 3px 7px;
-      border-radius: 2px;
-      background: var(--cad-panel);
-      border: 1px solid var(--cad-border);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      color: var(--cad-muted);
-      transition: all 0.15s ease;
+    .t-nav {
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1;
       white-space: nowrap;
-      shrink: 0;
     }
 
-    .brand-wrap:hover .back-pill {
-      border-color: var(--cad-accent);
-      color: var(--cad-accent);
-      background: rgba(217, 164, 65, 0.12);
+    .link-nav {
+      color: var(--stone);
+      transition: color 0.2s;
     }
 
-    .topbar-center {
-      display: none;
-      align-items: center;
-      gap: 8px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      color: var(--cad-muted);
-    }
-
-    @media (min-width: 860px) {
-      .topbar-center { display: flex; }
+    .link-nav:hover {
+      color: var(--signal);
     }
 
     .actions {
       display: flex;
       align-items: center;
-      gap: 6px;
-      shrink: 0;
+      gap: 20px;
+      flex-shrink: 0;
     }
 
-    @media (min-width: 640px) {
-      .actions { gap: 10px; }
+    /* View switcher */
+    .view-tabs {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .view-tab {
+      position: relative;
+      padding: 6px 0;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--stone);
+      transition: color 0.2s;
+    }
+
+    .view-tab::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1.5px;
+      background: var(--ink);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s var(--ease);
+    }
+
+    .view-tab:hover,
+    .view-tab.is-active {
+      color: var(--ink);
+    }
+
+    .view-tab.is-active::after {
+      transform: scaleX(1);
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      height: 32px;
-      padding: 0 10px;
+      gap: 10px;
+      height: 44px;
+      padding: 0 18px;
       border-radius: 2px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      font-weight: 500;
-      text-decoration: none;
-      cursor: pointer;
-      border: 1px solid var(--cad-border);
-      background: var(--cad-panel);
-      color: var(--cad-text);
-      transition: all 0.15s ease;
-      white-space: nowrap;
-    }
-
-    @media (min-width: 640px) {
-      .btn { height: 34px; padding: 0 12px; gap: 6px; }
-    }
-
-    .btn:hover {
-      border-color: var(--cad-accent);
-      color: var(--cad-accent);
-    }
-
-    .btn-icon {
-      width: 32px;
-      padding: 0;
-    }
-
-    @media (min-width: 640px) {
-      .btn-icon { width: 34px; }
-    }
-
-    .btn-primary {
-      background: #D9A441;
-      border-color: #D9A441;
-      color: #0D1613;
-      font-weight: 700;
-      box-shadow: 0 2px 10px rgba(217, 164, 65, 0.25);
-    }
-
-    .btn-primary:hover {
-      background: #E5B552;
-      border-color: #E5B552;
-      color: #0D1613;
-      transform: translateY(-1px);
-    }
-
-    .btn-label-desktop {
-      display: none;
-    }
-
-    @media (min-width: 480px) {
-      .btn-label-desktop { display: inline; }
-      .btn-label-mobile { display: none; }
-    }
-
-    /* Main Container */
-    .main-wrap {
-      flex: 1;
-      width: min(1060px, calc(100% - 24px));
-      margin: 12px auto 28px;
-      position: relative;
-      z-index: 20;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    @media (min-width: 640px) {
-      .main-wrap { width: min(1060px, calc(100% - 48px)); margin: 18px auto 36px; gap: 14px; }
-    }
-
-    /* Status Bar */
-    .status-strip {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-    }
-
-    .meta-badges {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .meta-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 8px;
-      border-radius: 2px;
-      background: var(--cad-panel);
-      border: 1px solid var(--cad-border);
-      font-size: 10px;
-      color: var(--cad-muted);
-    }
-
-    @media (min-width: 640px) {
-      .meta-chip { font-size: 11px; padding: 4px 9px; }
-    }
-
-    .meta-chip.highlight {
-      border-color: rgba(217, 164, 65, 0.4);
-      color: var(--cad-accent);
-      background: rgba(217, 164, 65, 0.1);
-    }
-
-    /* Schematic CAD Window Frame */
-    .viewer-window {
-      border: 1px solid var(--cad-border);
-      border-radius: 2px;
-      background: var(--cad-panel);
-      box-shadow: var(--cad-shadow);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
-
-    /* 4 Corner Golden Brackets */
-    .bracket {
-      position: absolute;
-      width: 12px;
-      height: 12px;
-      pointer-events: none;
-      z-index: 30;
-    }
-    .bracket-tl { top: -1px; left: -1px; border-top: 2px solid var(--cad-accent); border-left: 2px solid var(--cad-accent); }
-    .bracket-tr { top: -1px; right: -1px; border-top: 2px solid var(--cad-accent); border-right: 2px solid var(--cad-accent); }
-    .bracket-bl { bottom: -1px; left: -1px; border-bottom: 2px solid var(--cad-accent); border-left: 2px solid var(--cad-accent); }
-    .bracket-br { bottom: -1px; right: -1px; border-bottom: 2px solid var(--cad-accent); border-right: 2px solid var(--cad-accent); }
-
-    /* Window Toolbar */
-    .window-toolbar {
-      min-height: 40px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 6px 12px;
-      background: var(--cad-panel-subtle);
-      border-bottom: 1px solid var(--cad-border);
-      user-select: none;
-    }
-
-    @media (min-width: 640px) {
-      .window-toolbar { padding: 0 16px; height: 42px; }
-    }
-
-    .window-dots {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .window-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-    }
-
-    .dot-coral { background: #D9A441; opacity: 0.9; }
-    .dot-amber { background: #E5B552; opacity: 0.9; }
-    .dot-teal  { background: #6FCF7F; opacity: 0.9; }
-
-    /* View Switcher Tabs */
-    .view-switcher {
-      display: inline-flex;
-      align-items: center;
-      background: var(--cad-bg);
-      border: 1px solid var(--cad-border);
-      border-radius: 2px;
-      padding: 2px;
-      gap: 2px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-    }
-
-    .view-tab {
-      padding: 3px 9px;
-      border-radius: 2px;
-      border: none;
-      background: transparent;
-      color: var(--cad-muted);
-      cursor: pointer;
-      font-family: inherit;
-      font-size: 11px;
-      font-weight: 500;
-      transition: all 0.15s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .view-tab.active {
-      background: var(--cad-panel);
-      color: var(--cad-accent);
-      border: 1px solid var(--cad-border);
-      font-weight: 700;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
-    }
-
-    .window-tools {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .tool-link {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      color: var(--cad-muted);
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      padding: 2px 6px;
-      border-radius: 2px;
-      transition: color 0.15s ease, background 0.15s ease;
-    }
-
-    .tool-link:hover {
-      color: var(--cad-accent);
-      background: rgba(217, 164, 65, 0.1);
-    }
-
-    /* =========================================================================
-       VIEW 1: RESPONSIVE WEB RESUME DOCUMENT SHEET (Mobile & Interactive)
-       ========================================================================= */
-    .web-resume-sheet {
-      display: block;
-      background: var(--cad-sheet-bg);
-      padding: 20px 16px;
-      font-family: 'Inter', -apple-system, sans-serif;
-      line-height: 1.5;
-      color: var(--cad-text);
-      overflow-y: auto;
-      max-height: calc(100vh - 160px);
-    }
-
-    @media (min-width: 640px) {
-      .web-resume-sheet { padding: 36px 32px; max-height: calc(100vh - 180px); }
-    }
-    @media (min-width: 860px) {
-      .web-resume-sheet { padding: 48px 56px; }
-    }
-
-    /* Resume Document Header */
-    .sheet-header {
-      border-bottom: 2px solid var(--cad-border);
-      padding-bottom: 18px;
-      margin-bottom: 22px;
-      text-align: center;
-    }
-
-    .sheet-name {
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--cad-text);
-      font-family: 'JetBrains Mono', monospace;
-    }
-
-    @media (min-width: 640px) {
-      .sheet-name { font-size: 28px; }
-    }
-
-    .sheet-contacts {
-      margin-top: 10px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: 6px 14px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      color: var(--cad-muted);
-    }
-
-    .sheet-contacts a {
-      color: var(--cad-accent);
-      text-decoration: none;
-      transition: underline 0.15s ease;
-    }
-
-    .sheet-contacts a:hover {
-      text-decoration: underline;
-    }
-
-    .contact-sep {
-      color: var(--cad-dim);
-      display: none;
-    }
-
-    @media (min-width: 640px) {
-      .contact-sep { display: inline; }
-    }
-
-    /* Resume Sections */
-    .sheet-section {
-      margin-bottom: 22px;
-    }
-
-    .sheet-section-title {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--cad-accent);
-      border-bottom: 1px solid var(--cad-border);
-      padding-bottom: 4px;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .sheet-section-title::after {
-      content: '//';
-      color: var(--cad-dim);
-      font-size: 10px;
-    }
-
-    /* Section Items */
-    .sheet-item {
-      margin-bottom: 16px;
-    }
-
-    .sheet-item:last-child {
-      margin-bottom: 0;
-    }
-
-    .sheet-item-header {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      margin-bottom: 4px;
-    }
-
-    @media (min-width: 640px) {
-      .sheet-item-header {
-        flex-direction: row;
-        align-items: baseline;
-        justify-content: space-between;
-      }
-    }
-
-    .sheet-item-title {
       font-size: 14px;
-      font-weight: 700;
-      color: var(--cad-text);
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      transition: background-color 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease);
     }
 
-    .sheet-item-date {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      color: var(--cad-muted);
-      shrink: 0;
+    .btn svg {
+      width: 15px;
+      height: 15px;
+      transition: transform 0.3s var(--ease);
     }
 
-    .sheet-item-subtitle {
-      font-size: 12px;
-      color: var(--cad-muted);
-      margin-bottom: 6px;
-      font-family: 'JetBrains Mono', monospace;
+    .btn:hover svg {
+      transform: translateY(2px);
     }
 
-    .sheet-tech-stack {
-      display: inline-block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      color: var(--cad-accent);
-      background: rgba(217, 164, 65, 0.08);
-      border: 1px solid rgba(217, 164, 65, 0.25);
-      padding: 2px 8px;
-      border-radius: 2px;
-      margin-bottom: 6px;
+    .btn--dark {
+      background: var(--ink);
+      color: var(--white);
     }
 
-    /* Bullet List */
-    .sheet-bullets {
-      list-style-type: none;
-      padding-left: 0;
-      margin-top: 6px;
-      space-y: 5px;
+    .btn--dark:hover {
+      background: var(--signal);
     }
 
-    .sheet-bullets li {
-      position: relative;
-      padding-left: 16px;
-      font-size: 12.5px;
-      color: var(--cad-text);
-      line-height: 1.55;
-      margin-bottom: 5px;
+    .btn-mobile-label {
+      display: none;
     }
 
-    .sheet-bullets li::before {
-      content: '▸';
-      position: absolute;
-      left: 0;
-      color: var(--cad-accent);
-      font-size: 12px;
-      line-height: 1.55;
-    }
-
-    /* Skills Grid */
-    .skills-table {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .skill-row {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      font-size: 12.5px;
-    }
-
-    @media (min-width: 640px) {
-      .skill-row {
-        flex-direction: row;
-        align-items: baseline;
+    @media (max-width: 809px) {
+      .topbar-inner {
+        height: 64px;
+        gap: 12px;
+      }
+      .t-mark {
+        font-size: 24px;
+      }
+      .hide-mobile {
+        display: none;
+      }
+      .actions {
+        gap: 14px;
+      }
+      .btn {
+        height: 38px;
+        padding: 0 14px;
+        font-size: 13px;
+      }
+      .btn-desktop-label {
+        display: none;
+      }
+      .btn-mobile-label {
+        display: inline;
       }
     }
 
-    .skill-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 700;
-      color: var(--cad-accent);
-      min-width: 190px;
-      font-size: 12px;
-      shrink: 0;
-    }
-
-    .skill-val {
-      color: var(--cad-text);
-      line-height: 1.5;
-    }
-
-    /* =========================================================================
-       VIEW 2: RAW PDF EMBED (for desktop iframe)
-       ========================================================================= */
-    .pdf-viewport {
-      display: none;
-      position: relative;
+    /* Main */
+    .main {
+      flex: 1;
       width: 100%;
-      height: calc(100vh - 210px);
-      min-height: 680px;
-      background: var(--cad-sheet-bg);
+      max-width: var(--max);
+      margin-inline: auto;
+      padding: 40px var(--gutter) 64px;
+    }
+
+    @media (max-width: 809px) {
+      .main {
+        padding: 24px var(--gutter) 48px;
+      }
+    }
+
+    /* Document container */
+    .sheet-frame {
+      background: var(--white);
+      border: 1px solid var(--line);
+    }
+
+    html[data-view="pdf"] #webSheet {
+      display: none;
+    }
+
+    html[data-view="pdf"] #pdfViewport {
+      display: block;
+    }
+
+    html[data-view="doc"] #webSheet {
+      display: block;
+    }
+
+    html[data-view="doc"] #pdfViewport {
+      display: none;
+    }
+
+    /* PDF Embed */
+    .pdf-viewport {
+      width: 100%;
+      height: calc(100vh - 180px);
+      min-height: 760px;
+      background: var(--white);
     }
 
     .pdf-frame {
@@ -758,400 +351,453 @@
       width: 100%;
       height: 100%;
       border: 0;
-      background: transparent;
+    }
+
+    /* Web Sheet */
+    .sheet {
+      padding: 56px 64px;
+    }
+
+    @media (max-width: 1024px) {
+      .sheet {
+        padding: 40px 36px;
+      }
+    }
+
+    @media (max-width: 809px) {
+      .sheet {
+        padding: 28px 20px;
+      }
+    }
+
+    .sheet-head {
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sheet-title {
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 500;
+      letter-spacing: -0.035em;
+      line-height: 1;
+    }
+
+    .sheet-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      font-size: 14px;
+      color: var(--stone);
+    }
+
+    .sheet-meta a {
+      text-decoration: underline;
+      text-decoration-color: var(--line);
+      text-underline-offset: 4px;
+      transition: color 0.2s, text-decoration-color 0.2s;
+    }
+
+    .sheet-meta a:hover {
+      color: var(--signal);
+      text-decoration-color: var(--signal);
+    }
+
+    .sheet-section {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 32px;
+      padding: 32px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .sheet-section:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--stone);
+      padding-top: 3px;
+    }
+
+    .section-body {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    @media (max-width: 809px) {
+      .sheet-section {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 24px 0;
+      }
+    }
+
+    .entry {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .entry-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 16px;
+    }
+
+    .entry-title {
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .entry-date {
+      font-size: 14px;
+      color: var(--stone);
+    }
+
+    .entry-sub {
+      font-size: 14px;
+      color: var(--stone);
+    }
+
+    .entry-bullets {
+      margin-top: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .entry-bullets li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 15px;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    .entry-bullets li::before {
+      content: "–";
+      position: absolute;
+      left: 0;
+      color: var(--stone);
+    }
+
+    .skills-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .skill-row {
+      display: grid;
+      grid-template-columns: 165px 1fr;
+      gap: 16px;
+      font-size: 15px;
+    }
+
+    .skill-k {
+      color: var(--stone);
+      font-weight: 500;
+    }
+
+    .skill-v {
+      color: var(--ink);
+    }
+
+    @media (max-width: 639px) {
+      .skill-row {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
     }
 
     /* Footer */
-    .footer-wrap {
-      margin-top: 10px;
-      padding: 14px 4px 8px;
-      border-top: 1px solid var(--cad-border);
+    .foot {
+      padding-inline: var(--gutter);
+      padding-bottom: 32px;
+    }
+
+    .foot-bar {
+      max-width: var(--max);
+      margin-inline: auto;
+      border-top: 1px solid var(--line);
+      padding-top: 22px;
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      color: var(--cad-dim);
-      text-align: center;
+      gap: 16px;
+      font-size: 14px;
+      color: var(--stone);
     }
 
-    @media (min-width: 768px) {
-      .footer-wrap { flex-direction: row; text-align: left; }
-    }
-
-    .footer-links {
+    .foot-links {
       display: flex;
-      align-items: center;
-      gap: 14px;
       flex-wrap: wrap;
-      justify-content: center;
+      gap: 24px;
     }
-
-    .footer-link {
-      color: var(--cad-muted);
-      text-decoration: none;
-      transition: color 0.15s ease;
-    }
-
-    .footer-link:hover { color: var(--cad-accent); }
   </style>
 </head>
 <body>
-
-  <!-- CAD Background Layer -->
-  <div class="cad-bg" aria-hidden="true">
-    <div class="cad-grid"></div>
-    <div class="cad-vignette"></div>
-  </div>
-
-  <!-- Outer Bounding Schematic Frame (Desktop Only) -->
-  <div class="outer-cad-frame" aria-hidden="true"></div>
-
-  <!-- 4 Corner PCB Mounting Holes (Desktop Only) -->
-  <div class="mounting-hole hole-tl" aria-hidden="true"></div>
-  <div class="mounting-hole hole-tr" aria-hidden="true"></div>
-  <div class="mounting-hole hole-bl" aria-hidden="true"></div>
-  <div class="mounting-hole hole-br" aria-hidden="true"></div>
-
-  <!-- Header Navigation -->
   <header class="topbar">
-    <a class="brand-wrap" href="https://shreeharsha.online" aria-label="Return to Shreeharsha N. L. Main Portfolio">
-      <span class="back-pill">← portfolio</span>
-      <span class="brand-name">Shreeharsha N. L.</span>
-    </a>
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a class="t-mark" href="https://shreeharsha.online" aria-label="Shreeharsha portfolio">
+          Shreeharsha
+        </a>
+        <a class="t-nav link-nav hide-mobile" href="https://shreeharsha.online">
+          ← Portfolio
+        </a>
+      </div>
 
-    <div class="topbar-center" aria-hidden="true">
-      <span>DOC_ID: RESUME_ISE_2027</span>
-      <span>•</span>
-      <span>Information Science (NIE Mysuru)</span>
-    </div>
+      <div class="actions">
+        <div class="view-tabs" role="tablist" aria-label="Resume view mode">
+          <button
+            type="button"
+            class="view-tab"
+            id="tabDoc"
+            role="tab"
+            aria-selected="true"
+            aria-controls="webSheet"
+          >
+            Sheet
+          </button>
+          <button
+            type="button"
+            class="view-tab"
+            id="tabPdf"
+            role="tab"
+            aria-selected="false"
+            aria-controls="pdfViewport"
+          >
+            PDF
+          </button>
+        </div>
 
-    <div class="actions">
-      <!-- Theme Toggle Button -->
-      <button class="btn btn-icon" id="themeToggle" type="button" aria-label="Toggle Theme" title="Toggle Theme">
-        <svg id="sunIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--cad-accent);">
-          <circle cx="12" cy="12" r="4"/>
-          <path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
-        </svg>
-        <svg id="moonIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none; color: var(--cad-accent);">
-          <path d="M12 3a6 6 0 0 0 9 9 9 0 1 1-9-9Z"/>
-        </svg>
-      </button>
+        <a
+          class="t-nav link-nav hide-mobile"
+          href="/resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Open PDF ↗
+        </a>
 
-      <!-- Open PDF Directly in Browser Tab -->
-      <a class="btn" href="/resume.pdf" target="_blank" rel="noopener noreferrer" title="Open raw PDF in new browser tab">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-          <polyline points="15 3 21 3 21 9"/>
-          <line x1="10" y1="14" x2="21" y2="3"/>
-        </svg>
-        <span>PDF</span>
-      </a>
-
-      <!-- Primary Action: Solid Gold Download Button -->
-      <a class="btn btn-primary" href="/resume.pdf" download="Shreeharsha-Resume.pdf" title="Download Shreeharsha's Resume PDF">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-          <polyline points="7 10 12 15 17 10"/>
-          <line x1="12" y1="15" x2="12" y2="3"/>
-        </svg>
-        <span class="btn-label-desktop">Download PDF</span>
-        <span class="btn-label-mobile">Download</span>
-      </a>
+        <a
+          class="btn btn--dark"
+          href="/resume.pdf"
+          download="Shreeharsha-Resume.pdf"
+        >
+          <span class="btn-desktop-label">Download PDF</span>
+          <span class="btn-mobile-label">PDF</span>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="square"
+            aria-hidden="true"
+          >
+            <path d="M12 4v13M6 12l6 6 6-6M5 20h14" />
+          </svg>
+        </a>
+      </div>
     </div>
   </header>
 
-  <!-- Main Document Container -->
-  <main class="main-wrap">
-    
-    <!-- Status & Academic Summary Strip -->
-    <div class="status-strip">
-      <div class="meta-badges">
-        <span class="meta-chip highlight">NeoNexus 36.1 Winner</span>
-        <span class="meta-chip">NIE Mysuru · ISE 2027</span>
-        <span class="meta-chip">CGPA: 8.66 / 10.0</span>
-      </div>
-      <div class="meta-badges" style="display: none;" id="mobileTip">
-        <span class="meta-chip">📱 Mobile-Optimized Web View</span>
-      </div>
-    </div>
-
-    <!-- Schematic CAD Window Frame -->
-    <section class="viewer-window" aria-label="Resume Document Viewer">
-      
-      <!-- 4 Golden Corner Brackets -->
-      <div class="bracket bracket-tl"></div>
-      <div class="bracket bracket-tr"></div>
-      <div class="bracket bracket-bl"></div>
-      <div class="bracket bracket-br"></div>
-
-      <!-- Window Titlebar with View Switcher -->
-      <div class="window-toolbar">
-        <div class="window-dots" aria-hidden="true">
-          <span class="window-dot dot-coral"></span>
-          <span class="window-dot dot-amber"></span>
-          <span class="window-dot dot-teal"></span>
-        </div>
-
-        <!-- Segmented Tab Switcher (Web Document vs PDF Embed) -->
-        <div class="view-switcher" role="tablist" aria-label="Resume view mode">
-          <button type="button" class="view-tab active" id="tabDoc" role="tab" aria-selected="true" aria-controls="webResumeSheet">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-            <span>Web Sheet</span>
-          </button>
-          <button type="button" class="view-tab" id="tabPdf" role="tab" aria-selected="false" aria-controls="pdfViewport">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
-            <span>PDF Viewer</span>
-          </button>
-        </div>
-
-        <div class="window-tools">
-          <a class="tool-link" href="/resume.pdf" target="_blank" rel="noopener noreferrer" title="Open Fullscreen PDF">
-            <span>raw pdf ↗</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- =====================================================================
-           VIEW 1: RESPONSIVE WEB DOCUMENT SHEET (Native HTML, Instant on Mobile)
-           ===================================================================== -->
-      <div id="webResumeSheet" class="web-resume-sheet" role="tabpanel" aria-labelledby="tabDoc">
-        
-        <!-- Document Header -->
-        <header class="sheet-header">
-          <h1 class="sheet-name">Shreeharsha N L</h1>
-          <div class="sheet-contacts">
-            <span>Email: <a href="mailto:shreeharsha2027@gmail.com">shreeharsha2027@gmail.com</a></span>
-            <span class="contact-sep">—</span>
-            <span>Phone: <a href="tel:+916282419992">+91 6282419992</a></span>
-            <span class="contact-sep">—</span>
-            <span>LinkedIn: <a href="https://linkedin.com/in/shreeharsha-n-l-273101239" target="_blank" rel="noopener noreferrer">in/shreeharsha-n-l</a></span>
-            <span class="contact-sep">—</span>
-            <span>GitHub: <a href="https://github.com/ShreeharshaNL" target="_blank" rel="noopener noreferrer">ShreeharshaNL</a></span>
+  <main class="main">
+    <section class="sheet-frame" aria-label="Resume">
+      <div id="webSheet" class="sheet" role="tabpanel" aria-labelledby="tabDoc">
+        <header class="sheet-head">
+          <h1 class="sheet-title">Shreeharsha N. L.</h1>
+          <div class="sheet-meta">
+            <a href="tel:+916282419992">+91 6282419992</a>
+            <a href="mailto:shreeharsha2027@gmail.com">shreeharsha2027@gmail.com</a>
+            <a href="https://shreeharsha.online" target="_blank" rel="noopener noreferrer">shreeharsha.online</a>
+            <a href="https://github.com/ShreeharshaNL" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://linkedin.com/in/shreeharsha-n-l-273101239" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           </div>
         </header>
 
-        <!-- Education Section -->
         <section class="sheet-section">
-          <h2 class="sheet-section-title">Education</h2>
-          <div class="sheet-item">
-            <div class="sheet-item-header">
-              <span class="sheet-item-title">The National Institute of Engineering, Mysuru</span>
-              <span class="sheet-item-date">2023 – 2027</span>
-            </div>
-            <div class="sheet-item-subtitle">
-              B.E. Information Science and Engineering — <strong style="color: var(--cad-accent);">CGPA: 8.66 / 10.0</strong>
+          <h2 class="section-label">Education</h2>
+          <div class="section-body">
+            <div class="entry">
+              <div class="entry-top">
+                <span class="entry-title">The National Institute of Engineering, Mysuru</span>
+                <span class="entry-date">2023 – 2027</span>
+              </div>
+              <p class="entry-sub">B.E. in Information Science and Engineering · CGPA: 8.66 / 10</p>
             </div>
           </div>
         </section>
 
-        <!-- Technical Skills Section -->
         <section class="sheet-section">
-          <h2 class="sheet-section-title">Technical Skills</h2>
-          <div class="skills-table">
-            <div class="skill-row">
-              <span class="skill-label">• Programming:</span>
-              <span class="skill-val">Java, Python, JavaScript, C</span>
-            </div>
-            <div class="skill-row">
-              <span class="skill-label">• Backend Development:</span>
-              <span class="skill-val">Node.js, Express.js, REST API Design</span>
-            </div>
-            <div class="skill-row">
-              <span class="skill-label">• Databases:</span>
-              <span class="skill-val">MongoDB, MySQL, PostgreSQL</span>
-            </div>
-            <div class="skill-row">
-              <span class="skill-label">• Core CS:</span>
-              <span class="skill-val">Operating Systems, Data Structures &amp; Algorithms, DBMS, Computer Networks</span>
-            </div>
-            <div class="skill-row">
-              <span class="skill-label">• Tools:</span>
-              <span class="skill-val">Git, GitHub, Docker, Postman</span>
-            </div>
-            <div class="skill-row">
-              <span class="skill-label">• Concepts:</span>
-              <span class="skill-val">JWT Authentication, API Testing, REST Architecture, CI/CD Basics</span>
+          <h2 class="section-label">Skills</h2>
+          <div class="section-body">
+            <div class="skills-list">
+              <div class="skill-row">
+                <span class="skill-k">Languages</span>
+                <span class="skill-v">Java, Python, JavaScript, TypeScript, C</span>
+              </div>
+              <div class="skill-row">
+                <span class="skill-k">Development</span>
+                <span class="skill-v">MERN Stack, FastAPI, REST APIs, JWT, OAuth 2.0</span>
+              </div>
+              <div class="skill-row">
+                <span class="skill-k">Databases</span>
+                <span class="skill-v">MongoDB, MySQL, PostgreSQL, Cloudflare D1</span>
+              </div>
+              <div class="skill-row">
+                <span class="skill-k">Tools &amp; Platforms</span>
+                <span class="skill-v">Git, GitHub, Docker, Postman, Selenium, Cloudflare, Linux</span>
+              </div>
+              <div class="skill-row">
+                <span class="skill-k">Fundamentals</span>
+                <span class="skill-v">DSA, OOP, DBMS, Operating Systems, Computer Networks</span>
+              </div>
             </div>
           </div>
         </section>
 
-        <!-- Projects Section -->
         <section class="sheet-section">
-          <h2 class="sheet-section-title">Engineering Projects</h2>
-
-          <!-- Project 1 -->
-          <div class="sheet-item">
-            <div class="sheet-item-header">
-              <span class="sheet-item-title">AI-Powered Inventory Forecasting &amp; Management System</span>
+          <h2 class="section-label">Projects</h2>
+          <div class="section-body">
+            <div class="entry">
+              <div class="entry-top">
+                <span class="entry-title">LegalLens — Hybrid AI Legal Awareness System</span>
+              </div>
+              <p class="entry-sub">NLP · Cosine Similarity · REST APIs · Knowledge Retrieval</p>
+              <ul class="entry-bullets">
+                <li>Mapped natural-language legal scenarios to relevant Indian Acts, sections, and recommended actions.</li>
+                <li>Built a modular pipeline for domain classification, issue detection, deterministic law retrieval, and structured guidance.</li>
+              </ul>
             </div>
-            <div class="sheet-tech-stack">Tech Stack: PostgreSQL, Docker, REST APIs, JWT Authentication</div>
-            <ul class="sheet-bullets">
-              <li>Developed a full-stack inventory management platform integrating machine learning-based demand forecasting and inventory monitoring.</li>
-              <li>Built forecasting models using XGBoost and SARIMA to predict product demand using seasonal, lag, and rolling statistical features.</li>
-              <li>Implemented stock alerts, reorder calculations, and analytics dashboards.</li>
-              <li>Developed REST APIs with JWT authentication and integrated PostgreSQL and Docker for backend operations.</li>
-            </ul>
-          </div>
 
-          <!-- Project 2 -->
-          <div class="sheet-item">
-            <div class="sheet-item-header">
-              <span class="sheet-item-title">Student-Centric Freelancing Platform</span>
+            <div class="entry">
+              <div class="entry-top">
+                <span class="entry-title">LabelWise — AI Food Ingredient Analyzer</span>
+              </div>
+              <p class="entry-sub">Google Cloud Vision OCR · Gemma · Generative AI</p>
+              <ul class="entry-bullets">
+                <li>Extracted packaged food ingredients from images using OCR and analyzed them with Gemma.</li>
+                <li>Generated structured reports with health scores, ingredient classifications, and health warnings.</li>
+              </ul>
             </div>
-            <div class="sheet-tech-stack">Tech Stack: Node.js, Express.js, MongoDB, JWT, Postman</div>
-            <ul class="sheet-bullets">
-              <li>Developed a full-stack web platform enabling students to offer services and manage freelance tasks.</li>
-              <li>Built REST APIs using Node.js and Express.js with authentication and role-based access.</li>
-              <li>Designed MongoDB schemas and handled request validation and error handling.</li>
-              <li>Tested APIs using Postman to ensure correct functionality and reliability.</li>
-            </ul>
-          </div>
 
-          <!-- Project 3 -->
-          <div class="sheet-item">
-            <div class="sheet-item-header">
-              <span class="sheet-item-title">Lead Flow Management Platform</span>
+            <div class="entry">
+              <div class="entry-top">
+                <span class="entry-title">AI Inventory Forecasting &amp; Optimization System</span>
+              </div>
+              <p class="entry-sub">XGBoost · SARIMA · PostgreSQL · Docker · REST APIs · JWT</p>
+              <ul class="entry-bullets">
+                <li>Built an inventory management platform with demand forecasting using XGBoost and SARIMA.</li>
+                <li>Implemented EOQ, safety stock, reorder points, stock alerts, and analytics dashboards.</li>
+              </ul>
             </div>
-            <div class="sheet-tech-stack">Tech Stack: Node.js, Express.js, MongoDB</div>
-            <ul class="sheet-bullets">
-              <li>Developed a backend system to track and manage business leads through lifecycle stages.</li>
-              <li>Implemented role-based access control and efficient data handling using MongoDB.</li>
-              <li>Designed and tested REST APIs for lead creation, updates, and tracking workflows.</li>
-            </ul>
+
+            <div class="entry">
+              <div class="entry-top">
+                <span class="entry-title">Student-Centric Freelancing Platform</span>
+              </div>
+              <p class="entry-sub">React · Node.js · Express · MongoDB · Socket.IO · JWT</p>
+              <ul class="entry-bullets">
+                <li>Connected student freelancers with clients via project listings, applications, and developer profiles.</li>
+                <li>Implemented role-based authentication, REST APIs, real-time messaging, and MongoDB persistence.</li>
+              </ul>
+            </div>
           </div>
         </section>
 
-        <!-- Leadership & Activities Section -->
         <section class="sheet-section">
-          <h2 class="sheet-section-title">Leadership &amp; Activities</h2>
-          <ul class="sheet-bullets">
-            <li><strong>Design Lead, NIE IUCEE Student Chapter</strong> — Led design initiatives and coordinated technical events across campus.</li>
-            <li><strong>Winner, NeoNexus 36.1 National Hackathon</strong> — Team Code4Care @ BITM Ballari for LabelWise (AI Food Ingredient &amp; OCR Analysis).</li>
-          </ul>
+          <h2 class="section-label">Achievements</h2>
+          <div class="section-body">
+            <div class="entry">
+              <div class="entry-top">
+                <span class="entry-title">Winner — NeoNexus 36.1 Hackathon, IEEE BITM Ballari</span>
+                <span class="entry-date">2026</span>
+              </div>
+              <ul class="entry-bullets">
+                <li>1st place among 40 teams ($250 prize) as part of Team Code4Care for LabelWise under AI for Humanitarian Tech.</li>
+              </ul>
+            </div>
+          </div>
         </section>
 
+        <section class="sheet-section">
+          <h2 class="section-label">Leadership</h2>
+          <div class="section-body">
+            <div class="entry">
+              <div class="entry-top">
+                <span class="entry-title">Design Lead — Anvaya IUCEE Student Chapter, NIE Mysuru</span>
+              </div>
+              <ul class="entry-bullets">
+                <li>Led design initiatives, created 10+ promotional posters, and organized technical workshops and events.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
       </div>
 
-      <!-- =====================================================================
-           VIEW 2: RAW PDF EMBED
-           ===================================================================== -->
       <div id="pdfViewport" class="pdf-viewport" role="tabpanel" aria-labelledby="tabPdf">
         <iframe
           id="pdfFrame"
           class="pdf-frame"
           src="/resume.pdf#toolbar=1&navpanes=0&view=FitH"
-          title="Shreeharsha N. L. Resume PDF Document"
+          title="Shreeharsha N. L. Resume PDF"
         >
-          Your browser cannot render PDFs inline.
-          <a href="/resume.pdf" style="padding: 30px; display: block; color: #D9A441; text-align: center; font-weight: 700;">
-            Click here to open and read the resume PDF directly.
-          </a>
+          <p style="padding: 32px; color: #6f6d67;">
+            Your browser cannot render PDFs inline.
+            <a href="/resume.pdf" style="color: #141414; text-decoration: underline;">Open resume PDF</a>.
+          </p>
         </iframe>
       </div>
-
     </section>
-
-    <!-- Footer Colophon -->
-    <footer class="footer-wrap">
-      <div>
-        © 2026 Shreeharsha N. L. · The National Institute of Engineering, Mysuru
-      </div>
-
-      <nav class="footer-links" aria-label="Footer Links">
-        <a class="footer-link" href="https://shreeharsha.online">Main Portfolio</a>
-        <a class="footer-link" href="https://minecraft.shreeharsha.online" target="_blank" rel="noopener noreferrer">Minecraft Edition</a>
-        <a class="footer-link" href="https://github.com/ShreeharshaNL" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a class="footer-link" href="https://www.linkedin.com/in/shreeharshanl" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a class="footer-link" href="mailto:shreeharshanl05@gmail.com">Contact</a>
-      </nav>
-    </footer>
-
   </main>
 
-  <!-- Interactive Scripts (Theme & Tab Switching) -->
+  <footer class="foot">
+    <div class="foot-bar">
+      <span>© 2026 Shreeharsha N. L.</span>
+      <nav class="foot-links" aria-label="Footer">
+        <a class="t-nav link-nav" href="https://shreeharsha.online">Portfolio</a>
+        <a class="t-nav link-nav" href="https://github.com/ShreeharshaNL" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="t-nav link-nav" href="https://linkedin.com/in/shreeharsha-n-l-273101239" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="t-nav link-nav" href="mailto:shreeharsha2027@gmail.com">Email</a>
+      </nav>
+    </div>
+  </footer>
+
   <script>
     (function () {
-      const toggle = document.getElementById("themeToggle");
-      const sunIcon = document.getElementById("sunIcon");
-      const moonIcon = document.getElementById("moonIcon");
-      const metaThemeColor = document.querySelector('meta[name="theme-color"]');
-      const tabDoc = document.getElementById("tabDoc");
-      const tabPdf = document.getElementById("tabPdf");
-      const webResumeSheet = document.getElementById("webResumeSheet");
-      const pdfViewport = document.getElementById("pdfViewport");
-      const mobileTip = document.getElementById("mobileTip");
+      var tabDoc = document.getElementById('tabDoc');
+      var tabPdf = document.getElementById('tabPdf');
 
-      // Auto-detect mobile devices or narrow screens
-      const isMobile = window.innerWidth < 768 || ('ontouchstart' in window);
-      if (isMobile && mobileTip) {
-        mobileTip.style.display = "inline-flex";
-      }
-
-      function setViewMode(mode) {
-        if (mode === "doc") {
-          tabDoc.classList.add("active");
-          tabDoc.setAttribute("aria-selected", "true");
-          tabPdf.classList.remove("active");
-          tabPdf.setAttribute("aria-selected", "false");
-          webResumeSheet.style.display = "block";
-          pdfViewport.style.display = "none";
-        } else {
-          tabPdf.classList.add("active");
-          tabPdf.setAttribute("aria-selected", "true");
-          tabDoc.classList.remove("active");
-          tabDoc.setAttribute("aria-selected", "false");
-          webResumeSheet.style.display = "none";
-          pdfViewport.style.display = "block";
+      function setView(mode) {
+        var next = mode === 'pdf' ? 'pdf' : 'doc';
+        document.documentElement.dataset.view = next;
+        if (tabDoc && tabPdf) {
+          tabDoc.classList.toggle('is-active', next === 'doc');
+          tabDoc.setAttribute('aria-selected', String(next === 'doc'));
+          tabPdf.classList.toggle('is-active', next === 'pdf');
+          tabPdf.setAttribute('aria-selected', String(next === 'pdf'));
         }
       }
 
-      tabDoc?.addEventListener("click", () => setViewMode("doc"));
-      tabPdf?.addEventListener("click", () => setViewMode("pdf"));
-
-      // Default: Always show Web Sheet by default on mobile so PDF download is NEVER required!
-      setViewMode("doc");
-
-      function updateUI(theme) {
-        const isDark = theme === "dark";
-        if (sunIcon && moonIcon) {
-          sunIcon.style.display = isDark ? "block" : "none";
-          moonIcon.style.display = isDark ? "none" : "block";
-        }
-        if (metaThemeColor) {
-          metaThemeColor.setAttribute("content", isDark ? "#0D1613" : "#F5F7F4");
-        }
-        if (toggle) {
-          toggle.setAttribute("aria-label", "Switch to " + (isDark ? "light" : "dark") + " mode");
-          toggle.setAttribute("title", "Switch to " + (isDark ? "light" : "dark") + " mode");
-        }
-      }
-
-      function getCurrentTheme() {
-        return document.documentElement.classList.contains("dark") || document.documentElement.dataset.theme === "dark" ? "dark" : "light";
-      }
-
-      updateUI(getCurrentTheme());
-
-      toggle?.addEventListener("click", () => {
-        const current = getCurrentTheme();
-        const next = current === "dark" ? "light" : "dark";
-        if (next === "dark") {
-          document.documentElement.classList.add("dark");
-          document.documentElement.classList.remove("light");
-          document.documentElement.dataset.theme = "dark";
-        } else {
-          document.documentElement.classList.remove("dark");
-          document.documentElement.classList.add("light");
-          document.documentElement.dataset.theme = "light";
-        }
-        try {
-          localStorage.setItem("shreeharsha-theme", next);
-        } catch (e) {}
-        updateUI(next);
-      });
+      tabDoc && tabDoc.addEventListener('click', function () { setView('doc'); });
+      tabPdf && tabPdf.addEventListener('click', function () { setView('pdf'); });
+      setView(document.documentElement.dataset.view === 'pdf' ? 'pdf' : 'doc');
     })();
   </script>
 </body>

@@ -7,7 +7,7 @@ export const personalInfo: PersonalInfo = {
   institution: 'The National Institute of Engineering (NIE), Mysuru',
   degree: 'B.E. Information Science & Engineering',
   graduationYear: '2027',
-  cgpa: '8.65',
+  cgpa: '8.66',
   location: 'Mysuru, India',
   heroNote: 'I build full-stack web apps, applied AI tools, and edge backends.',
   availability: 'B.E. ISE at NIE Mysuru · Open to internships.',
@@ -96,7 +96,7 @@ export const stackItems: StackItem[] = [
 
 export const milestones: MilestoneItem[] = [
   { label: '2023 – 2027', title: 'B.E. Information Science, NIE Mysuru' },
-  { label: 'Academic', title: '8.65 CGPA' },
+  { label: 'Academic', title: '8.66 CGPA' },
   { label: '2026', title: '1st Place, NeoNexus 36.1 Hackathon' },
   { label: 'Now', title: 'Open to internships' },
 ];
