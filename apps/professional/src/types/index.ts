@@ -2,59 +2,43 @@ export interface SocialLinks {
   github: string;
   linkedin: string;
   email: string;
-  resumeUrl: string | null;
+  resumeUrl: string;
+  minecraftUrl: string;
 }
 
 export interface PersonalInfo {
   name: string;
+  mark: string;
   role: string;
   institution: string;
   degree: string;
-  expectedGraduation: string;
+  graduationYear: string;
   cgpa: string;
   location: string;
-  eyebrow: string;
-  headline: string;
-  bio: string;
-  aboutText: string[];
+  heroNote: string;
+  availability: string;
+  aboutStatement: string;
   social: SocialLinks;
 }
 
 export interface ProjectItem {
   id: string;
   title: string;
+  sector: string;
   subdomain: string;
-  category: string;
   description: string;
-  highlights: string[];
-  achievement?: string;
   technologies: string[];
   projectUrl: string;
-  demoUrl?: string;
   githubUrl?: string;
-  image?: string;
+  image: string;
 }
 
-export interface SkillGroup {
-  category: string;
-  items: string[];
+export interface StackItem {
+  name: string;
+  detail: string;
 }
 
-export interface EducationItem {
-  institution: string;
-  degree: string;
-  field: string;
-  expectedGraduation: string;
-  cgpa: string;
-  location: string;
-  highlights: string[];
-}
-
-export interface AchievementItem {
+export interface MilestoneItem {
+  label: string;
   title: string;
-  event: string;
-  project: string;
-  team: string;
-  year: string;
-  description: string;
 }

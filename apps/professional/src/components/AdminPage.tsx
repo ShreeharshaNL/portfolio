@@ -21,7 +21,6 @@ import {
   Loader2
 } from 'lucide-react';
 import { personalInfo } from '../config/portfolio';
-import { ThemeToggle } from './ThemeToggle';
 import { professionalApi, AdminDashboardData, AdminMessage, AdminGuestbookEntry } from '../services/api';
 
 interface AdminPageProps {
@@ -171,7 +170,6 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onBackToHome }) => {
           </div>
 
           <div className="flex items-center space-x-2">
-            <ThemeToggle />
             {isAuthenticated && (
               <button
                 type="button"

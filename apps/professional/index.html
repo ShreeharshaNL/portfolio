@@ -1,69 +1,57 @@
 <!doctype html>
-<html lang="en" class="dark scroll-smooth" data-theme="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
-    <script>
-      (function() {
-        try {
-          var urlParams = new URLSearchParams(window.location.search);
-          var queryTheme = urlParams.get('theme');
-          var stored = localStorage.getItem('shreeharsha-theme');
-          var theme = (queryTheme === 'light' || queryTheme === 'dark') ? queryTheme : (stored === 'light' ? 'light' : 'dark');
-          if (theme === 'light') {
-            document.documentElement.classList.remove('dark');
-            document.documentElement.classList.add('light');
-            document.documentElement.dataset.theme = 'light';
-          } else {
-            document.documentElement.classList.add('dark');
-            document.documentElement.classList.remove('light');
-            document.documentElement.dataset.theme = 'dark';
-          }
-        } catch (e) {
-          document.documentElement.classList.add('dark');
-          document.documentElement.dataset.theme = 'dark';
-        }
-      })();
-    </script>
-    
-    <!-- Primary Meta Tags -->
-    <title>Shreeharsha N. L. | Software Developer</title>
-    <meta name="title" content="Shreeharsha N. L. | Software Developer" />
-    <meta name="description" content="Portfolio of Shreeharsha N. L. — Information Science & Engineering student at NIE Mysuru. Full-stack developer building practical applications with React, Node.js, Python, and applied AI." />
+    <title>Shreeharsha N. L. — Software Engineer</title>
+    <meta
+      name="description"
+      content="Portfolio of Shreeharsha N. L. — Information Science & Engineering student at NIE Mysuru building full-stack web apps and applied AI tools."
+    />
     <meta name="author" content="Shreeharsha N. L." />
-    <meta name="theme-color" content="#0D1613" />
+    <meta name="theme-color" content="#f1f0eb" />
     <link rel="canonical" href="https://shreeharsha.online/" />
-    
-    <!-- Open Graph / Facebook -->
+
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://shreeharsha.online/" />
-    <meta property="og:title" content="Shreeharsha N. L. | Software Developer" />
-    <meta property="og:description" content="Information Science & Engineering undergraduate at NIE Mysuru. Full-stack software developer, AI explorer, and hackathon winner." />
+    <meta property="og:title" content="Shreeharsha N. L. — Software Engineer" />
+    <meta
+      property="og:description"
+      content="Information Science & Engineering student at NIE Mysuru building full-stack web apps and applied AI tools."
+    />
     <meta property="og:image" content="https://shreeharsha.online/images/projects/labelwise.png" />
-    
-    <!-- Twitter -->
+
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:url" content="https://shreeharsha.online/" />
-    <meta property="twitter:title" content="Shreeharsha N. L. | Software Developer" />
-    <meta property="twitter:description" content="Information Science & Engineering undergraduate at NIE Mysuru. Full-stack software developer, AI explorer, and hackathon winner." />
+    <meta property="twitter:title" content="Shreeharsha N. L. — Software Engineer" />
+    <meta
+      property="twitter:description"
+      content="Information Science & Engineering student at NIE Mysuru building full-stack web apps and applied AI tools."
+    />
     <meta property="twitter:image" content="https://shreeharsha.online/images/projects/labelwise.png" />
 
-    <!-- Professional Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-
-    <!-- Clean Typography: Inter & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
   </head>
-  <body class="bg-cad-bg text-cad-text font-sans antialiased selection:bg-cad-accent/30 min-h-screen">
+  <body>
     <noscript>
-      <div style="min-height: 100vh; background: #0D1613; color: #E9E4D2; font-family: monospace; display: flex; align-items: center; justify-content: center; padding: 24px; text-align: center;">
-        <div style="border: 1px solid #D9A441; padding: 24px; max-width: 480px; background: #13211C; border-radius: 4px;">
-          <h2 style="color: #D9A441; margin-bottom: 12px; font-size: 18px;">JavaScript Required</h2>
-          <p style="color: #93A096; font-size: 14px; margin-bottom: 16px; line-height: 1.5;">Please enable JavaScript to view the interactive CAD engineering schematic interface.</p>
-          <a href="/resume/" style="color: #D9A441; text-decoration: underline; font-weight: bold;">View Static Resume &rarr;</a>
+      <div style="min-height: 100vh; background: #f1f0eb; color: #141414; font-family: system-ui, sans-serif; display: flex; align-items: center; justify-content: center; padding: 24px;">
+        <div style="max-width: 440px;">
+          <h2 style="margin-bottom: 12px; font-size: 20px;">Shreeharsha N. L.</h2>
+          <p style="color: #6f6d67; font-size: 15px; margin-bottom: 16px; line-height: 1.5;">
+            Enable JavaScript to view the portfolio, or open the static resume directly.
+          </p>
+          <a href="https://resume.shreeharsha.online" style="color: #141414; text-decoration: underline;">
+            Open Resume
+          </a>
         </div>
       </div>
     </noscript>
